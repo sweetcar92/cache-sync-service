@@ -1,0 +1,78 @@
+name: Feed Cache Sync
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  repository_dispatch:
+    types: [trigger-feed-sync]
+  workflow_dispatch:
+    inputs:
+      max_items:
+        description: "Max items per section (use 1 for quick test)"
+        required: false
+        default: "30"
+
+concurrency:
+  group: feed-cache-sync
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync-cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate Cache Payload
+        env:
+          TZ: "Europe/Paris"
+          REVODOC_USER: ${{ secrets.REVODOC_USER }}
+          REVODOC_PASS: ${{ secrets.REVODOC_PASS }}
+        run: |
+          git fetch origin data --depth=1 >/dev/null 2>&1 || true
+          git show origin/data:feed_cache.json > /tmp/feed_cache_prev.json 2>/dev/null || true
+          MAX_ITEMS="${{ github.event.inputs.max_items || '30' }}"
+          python sync_feed_03.py -o feed_cache.json --max-articles "$MAX_ITEMS" --cache /tmp/feed_cache_prev.json
+          ls -lh feed_cache.json
+
+      - name: Publish Cache to Data Branch
+        run: |
+          mv feed_cache.json /tmp/feed_cache.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch origin data
+            git checkout -B data origin/data
+          else
+            git checkout --orphan data
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp /tmp/feed_cache.json feed_cache.json
+          git add feed_cache.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update cache"
+            git push origin data
+          fi
+
+      - name: Upload Cache Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: feed-cache-json
+          path: feed_cache.json
+          retention-days: 7
