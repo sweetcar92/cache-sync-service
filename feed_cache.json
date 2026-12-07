@@ -1,43 +1,9 @@
 {
-  "updated_at": "2026-12-07T20:40:49Z",
+  "updated_at": "2026-12-07T21:27:16Z",
   "sections": [
     {
       "name": "Économie",
       "articles": [
-        {
-          "id": "article-2266634",
-          "title": "Budget 2027 : l'horizon s'éclaircit pour Sébastien Lecornu",
-          "author": "Grégoire Poussielgue",
-          "published": "2026-12-07 18:22",
-          "summary": "Marine Le Pen a confirmé que les députés RN ne devraient pas voter la censure alors que le premier 49.3 se profile dès ce mardi sur le projet de loi de financement de la Sécurité sociale.",
-          "paragraphs": [
-            "Marine Le Pen a confirmé que les députés RN ne devraient pas voter la censure alors que le premier 49.3 se profile dès ce mardi sur le projet de loi de financement de la Sécurité sociale."
-          ]
-        },
-        {
-          "id": "article-2266446",
-          "title": "Budget 2027 : au pied du mur pour trouver un compromis, le gouvernement est prêt à dégainer le 49.3",
-          "author": "Solenn Poullennec, Marie-Christine Corbier",
-          "published": "2026-12-07 06:25",
-          "summary": "Le gouvernement entre dans la dernière ligne droite cette semaine pour faire adopter son budget, destiné à contenir la dérive des finances publiques. Le recours au 49.3 devrait survenir dès mardi sur le budget de la Sécurité sociale.",
-          "paragraphs": [
-            "Le gouvernement entre dans la dernière ligne droite cette semaine pour faire adopter son budget, destiné à contenir la dérive des finances publiques. Le recours au 49.3 devrait survenir dès mardi sur le budget de la Sécurité sociale.",
-            "Semaine décisive pour le gouvernement de Sébastien Lecornu. Avec, ce lundi, de nouvelles annonces pour répondre aux revendications lycéennes et étudiantes. Le gouvernement planche sur la création de nouvelles places dans l'enseignement supérieur, sur la revalorisation de toutes les bourses et sur un abaissement des seuils qui permettrait d'accueillir 100.000 boursiers supplémentaires.",
-            "Une façon, après une semaine de consultation des groupes politiques, de répondre aux interpellations des socialistes sur le sort réservé à la jeunesse. Selon nos informations, l'exécutif réfléchirait aussi à un geste sur le pouvoir d'achat des fonctionnaires. Une autre piste pour amadouer les oppositions."
-          ]
-        },
-        {
-          "id": "article-2266443",
-          "title": "« L'image de l'action publique décroche » : l'opinion des Français sur les services publics se dégrade",
-          "author": "Alain Ruello",
-          "published": "2026-12-07 06:00",
-          "summary": "Malgré des taux de satisfaction en tant qu'usagers encore élevés, le regard des Français sur l'action de l'Etat, jaugée au travers de neuf services publics, recule encore cette année, selon le baromètre Paul Delouvrier. Explications.",
-          "paragraphs": [
-            "Malgré des taux de satisfaction en tant qu'usagers encore élevés, le regard des Français sur l'action de l'Etat, jaugée au travers de neuf services publics, recule encore cette année, selon le baromètre Paul Delouvrier. Explications.",
-            "A quelques encablures de l'élection présidentielle et alors que les fonctionnaires se sont fortement mobilisés pour leur pouvoir d'achat, quel est le regard des Français vis-à-vis de l'action de l'Etat en général ?",
-            "De plus en plus critique, puisque seuls 40 % d'entre eux en ont une bonne opinion, 4 points de moins en un an et surtout 12 points de moins en cinq ans, selon la dernière édition du baromètre de l'Institut Paul Delouvrier réalisée par Toluna Harris Interactive."
-          ]
-        },
         {
           "id": "article-2266423",
           "title": "Budget 2027 : la piste d'un nouveau geste pour soutenir le pouvoir d'achat des fonctionnaires",
@@ -514,42 +480,6 @@
       "name": "Finance & Marchés",
       "articles": [
         {
-          "id": "article-2266646",
-          "title": "Nvidia, en attendant le formulaire",
-          "author": "Laurence Boisseau",
-          "published": "2026-12-07 19:30",
-          "summary": "Nvidia, sous pression, doit rétablir la confiance. Des retards comptables et des doutes sur ses expéditions vers Taïwan inquiètent Wall Street.",
-          "paragraphs": [
-            "Nvidia, sous pression, doit rétablir la confiance. Des retards comptables et des doutes sur ses expéditions vers Taïwan inquiètent Wall Street.",
-            "Chez Accenture, le patron du continent américain, dans le groupe depuis quarante ans, vient d'être congédié pour une relation non déclarée avec une employée. Chez Nvidia, on a rappelé Jensen Huang, pourtant empêtré dans une aventure avec une potentielle espionne chinoise.",
-            "Wall Street a applaudi le retour du fondateur prodige mais la fête a tourné court assez vite. En deux semaines, près de 1.000 milliards de dollars de capitalisation se sont évaporés."
-          ]
-        },
-        {
-          "id": "article-2266644",
-          "title": "Vestas, le supplice de la pale",
-          "author": "Sylvie Ramadier",
-          "published": "2026-12-07 19:06",
-          "summary": "Vestas est durement sanctionné après un incident technique. Les investisseurs du fabricant d'éoliennes ont moins de visibilité sur les prochains mois après l'ouverture d'une enquête approfondie.",
-          "paragraphs": [
-            "Vestas est durement sanctionné après un incident technique. Les investisseurs du fabricant d'éoliennes ont moins de visibilité sur les prochains mois après l'ouverture d'une enquête approfondie.",
-            "Même si l'épreuve de la pale défaillante n'est pas une mise à mort, elle a quand même un point commun avec le vieux et cruel supplice du pal. Elle peut avoir tendance à traîner en longueur. C'est tout le problème pour les actionnaires de Vestas, après une aile cassée dans un champ offshore aux Pays-Bas dont la livraison était prévue en fin d'année.",
-            "Là où ils se sentaient assis en toute quiétude sur leurs espérances de progrès de marge opérationnelle en 2027, ils doivent désormais attendre le résultat d'une enquête approfondie. L'incident concerne l'un des modèles les plus récents (V236-15.0 MW) du fabricant danois. Une autre rupture étant intervenue en juillet dernier, le patron, Henrik Andersen, ne pouvait plus soutenir aussi facilement la thèse de l'accident isolé."
-          ]
-        },
-        {
-          "id": "article-2266627",
-          "title": "Métaux critiques : les restrictions aux exportations ont bondi depuis quinze ans",
-          "author": "Étienne Goetz",
-          "published": "2026-12-07 18:01",
-          "summary": "Les restrictions sur les exportations de métaux critiques ont été multipliées par cinq en quinze ans, selon l'OCDE. La concentration de la production, dominée par la Chine, fragilise les chaînes d'approvisionnement mondiales.",
-          "paragraphs": [
-            "Les restrictions sur les exportations de métaux critiques ont été multipliées par cinq en quinze ans, selon l'OCDE. La concentration de la production, dominée par la Chine, fragilise les chaînes d'approvisionnement mondiales.",
-            "La concentration de la production et du raffinage des métaux critiques, essentiels à la défense, aux énergies bas carbone et à la tech, ne cesse d'augmenter, notamment en Chine. Après l'Agence internationale de l'énergie, c'est au tour de l'OCDE d'alerter sur le phénomène et sur les risques induits pour l'économie mondiale, dans un rapport publié ce lundi.",
-            "« Les minéraux critiques sont au coeur de nos économies, mais la concentration des marchés et l'augmentation des restrictions à l'exportation rendent l'offre moins fiable et les prix plus volatils », a déclaré le Secrétaire général de l'OCDE, Mathias Cormann."
-          ]
-        },
-        {
           "id": "article-2266607",
           "title": "Wall Street passe à la journée de 23 heures, mais les grands investisseurs vont-ils suivre ?",
           "author": "Corentin Chappron",
@@ -561,18 +491,6 @@
             "Aux Etats-Unis, Wall Street évoluait en ordre dispersé en début de journée . L'indice Dow Jones progressait de 0,8 %. Mais le Nasdaq, à forte coloration technologique reculait, plombé par la baisse de Nvidia. Les investisseurs attendent le rapport mensuel sur l'emploi, publié vendredi, à moins d'une semaine de la dernière réunion de l'année de la Réserve fédérale .",
             "Du côté des valeurs françaises, Airbus (+6,4 %) a pris la tête du CAC 40. L'avionneur aurait livré environ 90 appareils en novembre contre 72 un an plus tôt. Eiffage (+3,87 %) et Bouygues (3,51 %) ont complété le podium.",
             "A l'inverse, STMicroelectronics a pâti du pessimisme ayant frappé la tech, et a perdu 1,44 %."
-          ]
-        },
-        {
-          "id": "article-2266605",
-          "title": "« Garder l'inflation sous contrôle aidera à absorber les chocs » : les priorités de Pablo Hernandez de Cos à la BCE",
-          "author": "Nicolas Rauline",
-          "published": "2026-12-07 17:24",
-          "summary": "Le successeur désigné de Christine Lagarde était auditionné ce lundi par le Parlement européen. Il a confirmé son pragmatisme, appelant à la fois au contrôle des prix et à de vastes investissements.",
-          "paragraphs": [
-            "Le successeur désigné de Christine Lagarde était auditionné ce lundi par le Parlement européen. Il a confirmé son pragmatisme, appelant à la fois au contrôle des prix et à de vastes investissements.",
-            "Les chouettes sont à la mode. Dans le sillage de Christine Lagarde, qui s'est placée au-dessus des traditionnels faucons et colombes, son successeur Pablo Hernandez de Cos a lui aussi adopté ce totem censé rassembler le meilleur des deux mondes. Et il s'est efforcé de le démontrer lors de son audition, ce lundi, devant le Parlement européen, en souhaitant s'inscrire dans la continuité de la Française.",
-            "Celui qui a été désigné pour devenir le prochain président de la Banque centrale européenne a donné des gages aux différents camps politiques qui l'interrogeaient, en rappelant d'abord que la principale mission de la BCE est de lutter contre l'inflation."
           ]
         },
         {
@@ -606,30 +524,6 @@
           ]
         },
         {
-          "id": "article-2266558",
-          "title": "Crédit immobilier : face à la hausse des taux, des ménages toujours plus attentistes",
-          "author": "Marion Heilmann",
-          "published": "2026-12-07 14:42",
-          "summary": "Selon la Banque de France, la production de crédit a résisté en octobre. Mais sur le terrain, la donne est bien différente : face à la hausse continue des taux et à l'attentisme des ménages, les courtiers constatent un net coup de frein.",
-          "paragraphs": [
-            "Selon la Banque de France, la production de crédit a résisté en octobre. Mais sur le terrain, la donne est bien différente : face à la hausse continue des taux et à l'attentisme des ménages, les courtiers constatent un net coup de frein.",
-            "Des chiffres qui ont probablement un peu de retard sur la réalité du marché du crédit immobilier. Selon les dernières statistiques de la Banque de France, la production de crédit immobilier s'est stabilisée en octobre à 12 milliards d'euros de crédits hors renégociations, après 11,8 milliards d'euros en septembre. Les taux ont atteint 3,37 % hors assurance et frais en octobre, après 3,32 % en septembre.",
-            "Pourtant, sur le terrain, les courtiers sont unanimes : dans une fin d'année traditionnellement plus calme, l'appétit des ménages pour les projets immobiliers chute depuis la rentrée, en partie écrasé par la remontée des taux."
-          ]
-        },
-        {
-          "id": "article-2266539",
-          "title": "Feu de paille ou lame de fond : les marchés de prédiction peuvent-ils prévoir l'issue de la présidentielle française ?",
-          "author": "Nessim Aït-Kacimi",
-          "published": "2026-12-07 12:51",
-          "summary": "Premiers à avoir pressenti l'essor de David Lisnard, les marchés de prédiction ont donné un coup de vieux aux sondages. A l'image du candidat qui ambitionne de faire bouger les lignes politiques, ils bousculent la hiérarchie des sources d'information.",
-          "paragraphs": [
-            "Premiers à avoir pressenti l'essor de David Lisnard, les marchés de prédiction ont donné un coup de vieux aux sondages. A l'image du candidat qui ambitionne de faire bouger les lignes politiques, ils bousculent la hiérarchie des sources d'information.",
-            "« A court terme, le marché est une machine à voter, mais à long terme, c'est une machine à peser. » Warren Buffett, décédé la semaine passée, répétait souvent cette maxime de son mentor Benjamin Graham pour illustrer les risques du court-termisme, comparé aux vertus de patience de l'investissement à long terme.",
-            "Sur les marchés, les élections de la meilleure monnaie, action ou obligation, ont lieu chaque jour, chaque heure, chaque seconde. Les investisseurs et traders sont ainsi « naturellement » accros aux sondages, qui leur permettent de mesurer en temps réel l'opinion à l'égard d'un actif ou d'un marché."
-          ]
-        },
-        {
           "id": "article-2266497",
           "title": "Andrea Sekularac prend les rênes de l'investissement responsable de DNCA",
           "author": "Caroline Mignon",
@@ -641,30 +535,6 @@
             "DNCA Finance a nommé Andrea Sekularac responsable ISR (investissement socialement responsable), en remplacement de Léa Dunand-Chatellet , partie en juillet dernier pour devenir directrice générale de Mirova, une autre filiale de Natixis IM . Elle apportera notamment son expertise dans la structuration de stratégies ISR dans différentes classes d'actifs, le développement de solutions sur-mesure, l'obtention de labels de finance durable et l'élaboration de politiques et de reportings ESG (relatifs aux critères environnementaux, sociaux et de gouvernance).",
             "Son parcours",
             "Diplômée du master finance et stratégie de Sciences Po Paris, Andrea Sekularac a jusqu'ici réalisé toute sa carrière chez Rothschild & Co Asset Management, qu'elle avait rejoint en 2016. Elle a participé à la définition de l'approche ESG, aux travaux relatifs aux objectifs Net Zero et à la biodiversité, ainsi qu'aux réflexions menées auprès de l'AFG et de l'Institut de la Finance Durable. Elle maîtrise également l'analyse extra-financière sectorielle, le dialogue actionnarial et les rouages de la réglementation européenne, de la taxonomie (activité durable) au règlement SFDR (des fonds verts)."
-          ]
-        },
-        {
-          "id": "article-2266447",
-          "title": "Euro numérique : l'enlisement des négociations menace le calendrier de la BCE",
-          "author": "Samir Touzani, Marion Heilmann",
-          "published": "2026-12-07 06:30",
-          "summary": "Malgré sept sessions de discussions depuis juillet, les Etats membres et le Parlement européen ne sont pas parvenus à s'entendre. La banque centrale européenne risque de devoir revoir son calendrier de lancement.",
-          "paragraphs": [
-            "Malgré sept sessions de discussions depuis juillet, les Etats membres et le Parlement européen ne sont pas parvenus à s'entendre. La banque centrale européenne risque de devoir revoir son calendrier de lancement.",
-            "Plus de treize heures de négociations, jusque tard dans la nuit lors de la dernière réunion, pour finalement aboutir à une impasse. Après sept trilogues politiques en moins de cinq mois, le Parlement européen et les Etats membres ne sont toujours pas parvenus à s'entendre sur l'euro numérique.",
-            "Longtemps débattu dans son principe même, le projet est entré dans la dernière ligne droite de son parcours législatif. Une nouvelle session de négociations, initialement envisagée le 3 décembre, a été écartée."
-          ]
-        },
-        {
-          "id": "article-2266430",
-          "title": "Solutions 30 : six ans après l'affaire, l'impossible tempo long de la régulation financière",
-          "author": "Laurence Boisseau",
-          "published": "2026-12-06 17:04",
-          "summary": "Le gendarme boursier a transmis au PNF un rapport accablant sur Solutions 30. Diffusion d'informations trompeuses, abus de biens sociaux et blanchiment figurent parmi les soupçons.",
-          "paragraphs": [
-            "Le gendarme boursier a transmis au PNF un rapport accablant sur Solutions 30. Diffusion d'informations trompeuses, abus de biens sociaux et blanchiment figurent parmi les soupçons.",
-            "Les marchés réagissent en une nanoseconde ; le gendarme de la Bourse enquête, lui, en années. Il a fallu près de six ans à l'Autorité des marchés financiers (AMF) pour boucler son enquête sur la communication de Solutions 30 relative à ses comptes 2017 à 2020 et sur les transactions réalisées par ses dirigeants.",
-            "Et l'affaire n'est toujours pas terminée. Le dossier est entre les mains du Parquet national financier, qui est libre de poursuivre ou non. Les investigations ont mis en exergue de potentielles diffusions d'informations fausses ou trompeuses et de potentiels manquements d'initiés."
           ]
         },
         {
@@ -910,16 +780,6 @@
       "name": "Politique",
       "articles": [
         {
-          "id": "article-2266645",
-          "title": "Lycées, universités : Matignon mise sur la fin des blocages avec plus de places et de boursiers",
-          "author": "Charles Plantade",
-          "published": "2026-12-07 19:22",
-          "summary": "Sébastien Lecornu annonce la création de 60.000 nouvelles places dans l'enseignement supérieur et des mesures « inédites » pour les boursiers.",
-          "paragraphs": [
-            "Sébastien Lecornu annonce la création de 60.000 nouvelles places dans l'enseignement supérieur et des mesures « inédites » pour les boursiers."
-          ]
-        },
-        {
           "id": "article-2266640",
           "title": "L'adaptation au changement climatique, une nouvelle priorité du gouvernement, mais sans nouveaux crédits",
           "author": "Marie Bellan",
@@ -943,16 +803,6 @@
             "Journaliste chargée de l'environnement",
             "Climat",
             "Environnement"
-          ]
-        },
-        {
-          "id": "article-2266634",
-          "title": "Budget 2027 : l'horizon s'éclaircit pour Sébastien Lecornu",
-          "author": "Grégoire Poussielgue",
-          "published": "2026-12-07 18:22",
-          "summary": "Marine Le Pen a confirmé que les députés RN ne devraient pas voter la censure alors que le premier 49.3 se profile dès ce mardi sur le projet de loi de financement de la Sécurité sociale.",
-          "paragraphs": [
-            "Marine Le Pen a confirmé que les députés RN ne devraient pas voter la censure alors que le premier 49.3 se profile dès ce mardi sur le projet de loi de financement de la Sécurité sociale."
           ]
         },
         {
@@ -1037,18 +887,6 @@
             "Espagne",
             "Italie",
             "Portugal"
-          ]
-        },
-        {
-          "id": "article-2266434",
-          "title": "Lycées, universités : ce que Sébastien Lecornu devrait annoncer pour « mettre fin à la crise »",
-          "author": "Marie-Christine Corbier",
-          "published": "2026-12-06 17:25",
-          "summary": "Sébastien Lecornu présente, ce lundi, de nouvelles mesures pour « permettre une reprise sereine des enseignements », selon le projet de « protocole d'accord » consulté par « Les Echos ». La création de places dans le supérieur est au coeur des discussions.",
-          "paragraphs": [
-            "Sébastien Lecornu présente, ce lundi, de nouvelles mesures pour « permettre une reprise sereine des enseignements », selon le projet de « protocole d'accord » consulté par « Les Echos ». La création de places dans le supérieur est au coeur des discussions.",
-            "« Ce ne seront pas des mesurettes », a promis vendredi le ministre de l'Education nationale, Edouard Geffray, en évoquant les annonces de Sébastien Lecornu attendues ce lundi après-midi. Dans un entretien au « Figaro », la semaine dernière, le Premier ministre s'était dit prêt à « aller plus loin » pour les lycéens et les étudiants ayant exprimé des « revendications légitimes ».",
-            "A l'heure où le gouvernement cherche à éviter une censure au Parlement et à mettre un terme aux blocages - peu nombreux mais très durs - dans les lycées et les universités, les discussions avec leurs représentants se sont concentrées, ces dernières heures, sur la création de places dans l'enseignement supérieur - un « gros point de crispation », selon plusieurs sources."
           ]
         },
         {
@@ -1422,72 +1260,6 @@
       "name": "Monde",
       "articles": [
         {
-          "id": "article-2266647",
-          "title": "En Allemagne, les entreprises désemparées par le vide politique depuis la victoire de l'extrême droite en Saxe-Anhalt",
-          "author": "Emmanuel Grasland",
-          "published": "2026-12-07 19:42",
-          "summary": "En Saxe-Anhalt, l'incertitude politique inquiète les chefs d'entreprise. Trois mois après la victoire de l'AfD, son leader local va tenter de se faire élire à la tête de la région. Une première à l'échelle de l'Allemagne.",
-          "paragraphs": [
-            "En Saxe-Anhalt, l'incertitude politique inquiète les chefs d'entreprise. Trois mois après la victoire de l'AfD, son leader local va tenter de se faire élire à la tête de la région. Une première à l'échelle de l'Allemagne.",
-            "Ce mardi sera suivi comme le lait sur le feu en Allemagne. Trois mois après l'écrasante victoire du parti d'extrême droite AfD aux élections en Saxe-Anhalt, un Land de 2 millions d'habitants dans le centre-est du pays, l'élection du ministre-président de la région va enfin se tenir. Le scrutin pourrait marquer l'arrivée à ce poste du premier dirigeant d'extrême droite depuis la création de la République fédérale. Mais le scénario n'est pas écrit d'avance.",
-            "Le patron de l'AfD local, Ulrich Siegmund, dispose de 39 députés sur 83 au parlement régional, et les deux premiers tours nécessitent une majorité absolue. Le troisième tour, en revanche, se fait à la majorité relative. La formation d'extrême gauche anti-immigration BSW (cinq sièges) a décidé de s'abstenir, mais tous les autres partis pourraient bloquer l'élection d'Ulrich Siegmund s'ils votent tous contre lui ou pour un unique candidat."
-          ]
-        },
-        {
-          "id": "article-2266596",
-          "title": "« Le Japon propose un cadre plus souple, plus libre, plus démocratique » : pourquoi Tokyo attire les Chinois",
-          "author": "Pierrick Fay",
-          "published": "2026-12-07 17:00",
-          "summary": "En crise démographique, le Japon attire de plus en plus les populations chinoises aisées. Dans « La Story », le podcast d'actualité des « Echos », Pierrick Fay et Yann Rousseau reviennent sur un phénomène qui inquiète au Japon, dans un contexte de tensions avec la Chine de Xi Jinping.",
-          "paragraphs": [
-            "En crise démographique, le Japon attire de plus en plus les populations chinoises aisées. Dans « La Story », le podcast d'actualité des « Echos », Pierrick Fay et Yann Rousseau reviennent sur un phénomène qui inquiète au Japon, dans un contexte de tensions avec la Chine de Xi Jinping."
-          ]
-        },
-        {
-          "id": "article-2266577",
-          "title": "Les investisseurs français résistent à la poussée de la Chine au Brésil",
-          "author": "Thierry Ogier",
-          "published": "2026-12-07 15:59",
-          "summary": "La France est le deuxième investisseur étranger au Brésil, loin devant la Chine. Malgré une concurrence accrue, les entreprises françaises renforcent leur présence dans l'énergie, les infrastructures et les terres rares.",
-          "paragraphs": [
-            "La France est le deuxième investisseur étranger au Brésil, loin devant la Chine. Malgré une concurrence accrue, les entreprises françaises renforcent leur présence dans l'énergie, les infrastructures et les terres rares."
-          ]
-        },
-        {
-          "id": "article-2266563",
-          "title": "Le retour de la Turquie dans le programme des F-35 suspendu à l'abandon des S-400 russes",
-          "author": "Killian Cogan",
-          "published": "2026-12-07 15:10",
-          "summary": "Donald Trump a annoncé mardi 1er décembre que la Turquie pourrait revenir dans le programme F-35, dont elle avait été exclue en 2019 à la suite de son achat des S-400 russes. Ankara se dit désormais prêt à s'en débarrasser.",
-          "paragraphs": [
-            "Donald Trump a annoncé mardi 1er décembre que la Turquie pourrait revenir dans le programme F-35, dont elle avait été exclue en 2019 à la suite de son achat des S-400 russes. Ankara se dit désormais prêt à s'en débarrasser.",
-            "Après plusieurs années de tensions, c'est l'aboutissement du rapprochement bilatéral turco-américain opéré depuis la réélection du président Donald Trump en novembre 2024. Mardi 1 er décembre, le président américain a annoncé que Washington « livrerait les F-35 à la Turquie ». Cela réglerait une crise qui envenimait la relation entre les deux pays depuis 2017.",
-            "Ankara devait initialement intégrer le programme d'avions de chasse américains F-35 du constructeur Lockheed Martin, à la fois comme partenaire industriel et comme pays acheteur. Mais son acquisition en 2017 du système de défense aérienne russe S-400 avait entraîné son exclusion du programme dès 2019. En représailles, les Etats-Unis ont lourdement sanctionné leur allié. La Turquie s'est retrouvée sous le coup de la « loi sur les sanctions contre les adversaires de l'Amérique » (Caatsa), entrée en application en décembre 2020."
-          ]
-        },
-        {
-          "id": "article-2266520",
-          "title": "« L'anti-Bibi » : quels sont les grands dossiers qui distinguent Gadi Eisenkot et Benyamin Netanyahou ?",
-          "author": "Pascal Brunel",
-          "published": "2026-12-07 11:50",
-          "summary": "Gadi Eisenkot, un centriste qui devrait prendre la tête d'un nouveau gouvernement, entend briser l'isolement quasi hermétique d'Israël après deux décennies de pouvoir de Benyamin Netanyahou. Il se distingue aussi sur des dossiers économiques.",
-          "paragraphs": [
-            "Gadi Eisenkot, un centriste qui devrait prendre la tête d'un nouveau gouvernement, entend briser l'isolement quasi hermétique d'Israël après deux décennies de pouvoir de Benyamin Netanyahou. Il se distingue aussi sur des dossiers économiques.",
-            "Souvent présenté comme « l'anti-Bibi », le surnom de Benyamin Netanyahou, Gadi Eisenkot, qui a annoncé dimanche 6 décembre être en mesure de constituer un gouvernement minoritaire, veut faire entendre sa différence pour désenclaver diplomatiquement Israël. Le principal changement porte sur l'Iran. Un vote devrait être soumis à la Knesset mercredi 9 décembre.",
-            "Jusqu'au dernier moment, Benyamin Netanyahou a tenté en vain de convaincre Donald Trump de lancer une nouvelle campagne militaire pour détruire les sites nucléaires iraniens, présentés comme des « menaces réelles » pour l'existence de l'Etat d'Israël. Gadi Eisenkot estime, en revanche, qu'il n'y a pas « à l'heure actuelle un tel danger direct et immédiat »."
-          ]
-        },
-        {
-          "id": "article-2266464",
-          "title": "Aide humanitaire : l'ONU alerte sur des besoins croissants mais peine à couvrir ses appels de fonds",
-          "author": "Les Echos",
-          "published": "2026-12-07 08:19",
-          "summary": "Ce lundi, l'ONU a alerté sur une hausse des besoins humanitaires pour 2027, avec 37 milliards de dollars nécessaires pour aider 148 millions de personnes. En 2026, seulement 45 % des appels de fonds ont été couverts.",
-          "paragraphs": [
-            "Ce lundi, l'ONU a alerté sur une hausse des besoins humanitaires pour 2027, avec 37 milliards de dollars nécessaires pour aider 148 millions de personnes. En 2026, seulement 45 % des appels de fonds ont été couverts."
-          ]
-        },
-        {
           "id": "article-2266442",
           "title": "Israël : Eisenkot annonce qu'il va former un « gouvernement d'urgence » minoritaire",
           "author": "Les Echos",
@@ -1849,54 +1621,6 @@
     {
       "name": "Tech & Médias",
       "articles": [
-        {
-          "id": "article-2266559",
-          "title": "« On n'a pas signé » : six mois après l'accord, le rachat de SFR s'embourbe dans les négociations sociales",
-          "author": "Thomas Pontiroli",
-          "published": "2026-12-07 14:42",
-          "summary": "Les syndicats ont laissé passer l'échéance du 6 décembre sans parapher les propositions des repreneurs. Alors que les contentieux judiciaires se multiplient, l'allongement du calendrier risque de coûter cher à Patrick Drahi.",
-          "paragraphs": [
-            "Les syndicats ont laissé passer l'échéance du 6 décembre sans parapher les propositions des repreneurs. Alors que les contentieux judiciaires se multiplient, l'allongement du calendrier risque de coûter cher à Patrick Drahi.",
-            "C'est l'histoire d'un calendrier qui n'en finit plus de déraper. La négociation avec les représentants du personnel de SFR devait presque être une formalité, présentée par les acheteurs comme non bloquante pour le déroulement de l'opération de rachat. Or, après bientôt six mois de bras de fer, la situation a viré à la guerre de tranchées.",
-            "Jeudi 3 décembre, à midi, les syndicats se sont vu remettre par Altice et le consortium formé par Bouygues Telecom, Free et Orange un accord-cadre et un protocole transactionnel, qu'ils devaient signer au plus tard dimanche 6 décembre, sans possibilité de les amender, selon l'intersyndicale."
-          ]
-        },
-        {
-          "id": "article-2266522",
-          "title": "Streaming : Deezer bascule vers un modèle de rémunération plus équitable pour les artistes",
-          "author": "Florent Vairet",
-          "published": "2026-12-07 11:58",
-          "summary": "D'ici à 2027, Deezer rémunérera les artistes en fonction des écoutes individuelles de chacun, et non plus du marché. La plateforme espère entraîner toute l'industrie dans cette transition.",
-          "paragraphs": [
-            "D'ici à 2027, Deezer rémunérera les artistes en fonction des écoutes individuelles de chacun, et non plus du marché. La plateforme espère entraîner toute l'industrie dans cette transition.",
-            "Deezer met à nouveau un coup de pied dans la fourmilière musicale. La plateforme de streaming musical a annoncé faire évoluer son modèle de rémunération, pour aller vers plus d'équité pour les artistes.",
-            "Aujourd'hui, l'industrie musicale vit sur un modèle bâti à la création du streaming : chaque plateforme (Spotify, Apple Music, Qobuz, etc.) réunit l'argent de l'ensemble de ses abonnements et le redistribue au prorata des écoutes globales. Autrement dit, peu importe ce que vous écoutez à titre individuel, l'argent de votre abonnement va aux artistes que l'ensemble des clients écoutent, c'est-à-dire surtout les stars du rap et de la pop."
-          ]
-        },
-        {
-          "id": "article-2266460",
-          "title": "Mediawan signe un partenariat XXL avec Skydance pour produire des séries en Europe",
-          "author": "Fabio Benedetti Valentini",
-          "published": "2026-12-07 08:00",
-          "summary": "Mediawan s'associe à Skydance pour produire un volume significatif de séries européennes destinées aux plateformes et aux chaînes du géant américain.",
-          "paragraphs": [
-            "Mediawan s'associe à Skydance pour produire un volume significatif de séries européennes destinées aux plateformes et aux chaînes du géant américain.",
-            "Mediawan a trouvé un nouvel antidote face à la crise du marché audiovisuel. Le groupe fondé par Pierre-Antoine Capton, Xavier Niel et Matthieu Pigasse noue un partenariat avec le géant Skydance afin de produire de nouvelles séries européennes.",
-            "L'accord, d'une durée de cinq ans, vise à produire et développer plusieurs créations originales par an. Les montants investis par Skydance restent confidentiels, mais selon les estimations de marché, il s'agirait de plusieurs centaines de millions de dollars étalés sur cinq ans."
-          ]
-        },
-        {
-          "id": "article-2266453",
-          "title": "Dopé par un cocktail « tech », le marché mondial de la pub franchit les 1.300 milliards de dollars",
-          "author": "Nicolas Richaud",
-          "published": "2026-12-07 07:30",
-          "summary": "Cette année, le marché américain tire la croissance avec un bond de près de 15 % par rapport à 2025, et s'apprête à dépasser le seuil des 500 milliards de dollars, selon le dernier rapport de WPP Media.",
-          "paragraphs": [
-            "Cette année, le marché américain tire la croissance avec un bond de près de 15 % par rapport à 2025, et s'apprête à dépasser le seuil des 500 milliards de dollars, selon le dernier rapport de WPP Media.",
-            "C'est un exercice 2026 qui restera faste pour le marché mondial de la publicité. Selon le dernier rapport de WPP Media, les revenus publicitaires vont bondir de 11 % cette année, à 1.314 milliards de dollars. Contre une croissance de 9,7 % sur l'exercice précédent. Il y a un an, WPP Media tablait sur une progression de 7,1 % pour l'exercice 2026, avant de relever sa prévision à 8,9 % en juin. Ce qui induit une année terminée en boulet de canon.",
-            "Les raisons de cette performance ? « Le virage technologique s'est encore renforcé avec une ruée vers l'or en direction des nouveaux formats, tout particulièrement ceux liés à l'IA générative, qui s'est accélérée plus vite qu'attendu », souligne Raphaël Pivert, directeur exécutif chargé notamment des analyses en France chez WPP Media."
-          ]
-        },
         {
           "id": "article-2266451",
           "title": "« Un nouveau genre d'utilisateurs a fait son apparition » : les agents IA, le nouveau client roi de la Silicon Valley",
