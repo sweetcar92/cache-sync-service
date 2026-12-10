@@ -30,13 +30,43 @@ try:
 except ImportError:
     HAS_PLAYWRIGHT = False
 
-FEEDS = [
-    ("Économie", "https://services.lesechos.fr/rss/les-echos-economie.xml"),
-    ("Finance & Marchés", "https://services.lesechos.fr/rss/les-echos-finance-marches.xml"),
-    ("Politique", "https://services.lesechos.fr/rss/les-echos-politique.xml"),
-    ("Monde", "https://services.lesechos.fr/rss/les-echos-monde.xml"),
-    ("Tech & Médias", "https://services.lesechos.fr/rss/les-echos-tech-medias.xml"),
-]
+SOURCES = {
+    "lesechos": {
+        "feeds": [
+            ("Économie", "https://services.lesechos.fr/rss/les-echos-economie.xml"),
+            ("Finance & Marchés", "https://services.lesechos.fr/rss/les-echos-finance-marches.xml"),
+            ("Politique", "https://services.lesechos.fr/rss/les-echos-politique.xml"),
+            ("Monde", "https://services.lesechos.fr/rss/les-echos-monde.xml"),
+            ("Tech & Médias", "https://services.lesechos.fr/rss/les-echos-tech-medias.xml"),
+        ],
+        "archive_selector": 'a.docList-links[href*="%C2%B7EC"]',
+    },
+    "lexpress": {
+        "feeds": [
+            ("Économie", "https://www.lexpress.fr/arc/outboundfeeds/rss/economie.xml"),
+            ("Monde", "https://www.lexpress.fr/arc/outboundfeeds/rss/monde.xml"),
+            ("Société", "https://www.lexpress.fr/arc/outboundfeeds/rss/societe.xml"),
+            ("Idées & Débats", "https://www.lexpress.fr/arc/outboundfeeds/rss/idees-et-debats.xml"),
+            ("Tech", "https://www.lexpress.fr/arc/outboundfeeds/rss/high-tech.xml"),
+            ("Culture", "https://www.lexpress.fr/arc/outboundfeeds/rss/culture.xml"),
+        ],
+        "archive_selector": 'a.docList-links[href*="%C2%B7EWL"], a.docList-links[href*="%C2%B7EX"]',
+    },
+    "lepoint": {
+        "feeds": [
+            ("Politique", "https://news.google.com/rss/search?q=site:lepoint.fr/politique+when:7d&hl=fr&gl=FR&ceid=FR:fr"),
+            ("Économie", "https://news.google.com/rss/search?q=site:lepoint.fr/economie+when:7d&hl=fr&gl=FR&ceid=FR:fr"),
+            ("Monde", "https://news.google.com/rss/search?q=site:lepoint.fr/monde+when:7d&hl=fr&gl=FR&ceid=FR:fr"),
+            ("Société", "https://news.google.com/rss/search?q=site:lepoint.fr/societe+when:7d&hl=fr&gl=FR&ceid=FR:fr"),
+            ("Tech", "https://news.google.com/rss/search?q=site:lepoint.fr/high-tech-internet+when:7d&hl=fr&gl=FR&ceid=FR:fr"),
+            ("Culture", "https://news.google.com/rss/search?q=site:lepoint.fr/culture+when:7d&hl=fr&gl=FR&ceid=FR:fr"),
+        ],
+        "archive_selector": 'a.docList-links[href*="%C2%B7LP"], a.docList-links[href*="%C2%B7PO"], a.docList-links[href*="%C2%B7PT"]',
+        "archive_text_match": ["le point", "lepoint.fr"],
+        "skip_direct_fetch": True,
+    },
+}
+FEEDS = SOURCES["lesechos"]["feeds"]
 
 MAX_ARTICLES_PER_FEED = 30
 OLDEST_ARTICLE_DAYS = 7
@@ -126,13 +156,19 @@ def is_live_article(title: str, url: str) -> bool:
     )
 
 
-def make_article_id(url: str, guid: str = "", react_id: str = "") -> str:
+def make_article_id(url: str, guid: str = "", react_id: str = "", title: str = "") -> str:
     if react_id:
         rid = str(react_id).strip()
         return rid if rid.startswith("article-") else f"article-{rid}"
-    m = re.search(r"-(\d+)(?:\?.*)?$", url)
+    if url.startswith("https://news.google.com/") and title:
+        digest = hashlib.md5(title.lower().encode("utf-8")).hexdigest()[:12]
+        return f"article-{digest}"
+    m = re.search(r"-(\d+)/?(?:\?.*)?$", url)
     if m:
         return f"article-{m.group(1)}"
+    m_arc = re.search(r"-([A-Z0-9]{10,})/?(?:\?.*)?$", url)
+    if m_arc:
+        return f"article-{m_arc.group(1).lower()}"
     if guid:
         m_guid = re.search(r"(\d+)$", guid.strip())
         if m_guid:
@@ -160,6 +196,7 @@ def parse_rss_feed(feed_title: str, feed_url: str) -> list[dict]:
                 continue
 
             title = normalize_text(title_tag.text or "")
+            title = re.sub(r"\s*-\s*Le Point\s*$", "", title)
             url = (link_tag.text or "").strip()
             if not url or is_live_article(title, url):
                 continue
@@ -175,6 +212,12 @@ def parse_rss_feed(feed_title: str, feed_url: str) -> list[dict]:
 
             raw_desc = (desc_tag.text or "").strip() if desc_tag is not None else ""
             summary = normalize_text(BeautifulSoup(raw_desc, "html.parser").get_text()) if raw_desc else ""
+            rss_image = ""
+            for img_tag_name in ("enclosure", "media:content", "media:thumbnail"):
+                img_tag = item.find(img_tag_name)
+                if img_tag is not None and img_tag.get("url"):
+                    rss_image = img_tag["url"].strip()
+                    break
 
             items.append({
                 "url": url,
@@ -183,6 +226,7 @@ def parse_rss_feed(feed_title: str, feed_url: str) -> list[dict]:
                 "author": normalize_text(creator_tag.text or "") if creator_tag is not None else "",
                 "published": format_datetime_str(raw_pub),
                 "summary": summary,
+                "image": rss_image,
             })
 
             if len(items) >= MAX_ARTICLES_PER_FEED:
@@ -322,6 +366,20 @@ def extract_json_ld_metadata(soup: BeautifulSoup) -> dict:
                     meta["summary"] = normalize_text(str(obj["description"]))
                 if "datePublished" in obj and not meta.get("published"):
                     meta["published"] = format_datetime_str(str(obj["datePublished"]))
+                if "isAccessibleForFree" in obj and "is_accessible_for_free" not in meta:
+                    val = obj["isAccessibleForFree"]
+                    if isinstance(val, bool):
+                        meta["is_accessible_for_free"] = val
+                    elif isinstance(val, str):
+                        meta["is_accessible_for_free"] = val.strip().lower() == "true"
+                if "image" in obj and not meta.get("image"):
+                    img = obj["image"]
+                    if isinstance(img, list) and img:
+                        img = img[0]
+                    if isinstance(img, dict):
+                        img = img.get("url", "")
+                    if isinstance(img, str) and img.strip().startswith("http"):
+                        meta["image"] = img.strip()
                 if "author" in obj and not meta.get("author"):
                     auth = obj["author"]
                     if isinstance(auth, list):
@@ -538,7 +596,13 @@ class ArchiveClient:
 
         print("⚠️ Archive unavailable on this run, using direct source.", flush=True)
 
-    def fetch_article_paragraphs(self, title: str, url: str) -> list[str]:
+    def fetch_article_paragraphs(
+        self,
+        title: str,
+        url: str,
+        archive_selector: str = 'a.docList-links[href*="%C2%B7EC"]',
+        archive_text_match: list[str] | None = None,
+    ) -> list[str]:
         if not self.ready:
             return []
 
@@ -607,12 +671,31 @@ class ArchiveClient:
                     print(f"    [Archive] count={count_text} mais aucun lien a.docList-links", flush=True)
                     continue
 
-                ec_links = page.locator('a.docList-links[href*="%C2%B7EC"]')
-                if ec_links.count() == 0:
+                ec_links = page.locator(archive_selector)
+                if ec_links.count() > 0:
+                    ec_links.first.click(timeout=5000)
+                elif archive_text_match:
+                    clicked = page.evaluate(
+                        """(terms) => {
+                            const links = Array.from(document.querySelectorAll('a.docList-links'));
+                            for (const a of links) {
+                                const card = a.closest('li, .docListItem, div') || a.parentElement?.parentElement;
+                                const txt = ((card ? card.textContent : a.textContent) || '').toLowerCase();
+                                if (terms.some(t => txt.includes(t))) {
+                                    a.click();
+                                    return true;
+                                }
+                            }
+                            return false;
+                        }""",
+                        archive_text_match,
+                    )
+                    if not clicked:
+                        print(f"    [Archive] {page.locator('a.docList-links').count()} résultat(s) mais no matching source", flush=True)
+                        continue
+                else:
                     print(f"    [Archive] {page.locator('a.docList-links').count()} résultat(s) mais no matching source", flush=True)
                     continue
-
-                ec_links.first.click(timeout=5000)
                 try:
                     page.wait_for_selector("article", timeout=6000)
                 except Exception:
@@ -632,7 +715,13 @@ class ArchiveClient:
             return []
 
 
-def fetch_article_details(rss_item: dict, archive_client: ArchiveClient | None = None) -> dict | None:
+def fetch_article_details(
+    rss_item: dict,
+    archive_client: ArchiveClient | None = None,
+    archive_selector: str = 'a.docList-links[href*="%C2%B7EC"]',
+    archive_text_match: list[str] | None = None,
+    skip_direct_fetch: bool = False,
+) -> dict | None:
     url = rss_item["url"]
     print(f"  Downloading article: {url}", flush=True)
 
@@ -640,68 +729,90 @@ def fetch_article_details(rss_item: dict, archive_client: ArchiveClient | None =
     author = rss_item["author"]
     published = rss_item["published"]
     summary = rss_item["summary"]
+    image = rss_item.get("image", "")
     react_id = ""
     paragraphs = []
     is_subscriber_only = True
     archive_enriched = False
 
-    try:
-        r = http_get(url, timeout=15)
-        if r.status_code == 200:
-            soup = BeautifulSoup(r.content, "html.parser")
-            meta_access = soup.find("meta", attrs={"name": "ad:postAccess"})
-            if meta_access and meta_access.get("content"):
-                is_subscriber_only = meta_access["content"].strip().lower() == "subscribers"
+    if not skip_direct_fetch:
+        try:
+            r = http_get(url, timeout=15)
+            if r.status_code == 200:
+                soup = BeautifulSoup(r.content, "html.parser")
+                ld_meta = extract_json_ld_metadata(soup)
+                meta_access = soup.find("meta", attrs={"name": "ad:postAccess"})
+                if meta_access and meta_access.get("content"):
+                    is_subscriber_only = meta_access["content"].strip().lower() == "subscribers"
+                elif soup.select(".article__premium--icon"):
+                    is_subscriber_only = True
+                elif "is_accessible_for_free" in ld_meta:
+                    is_subscriber_only = not ld_meta["is_accessible_for_free"]
+                else:
+                    is_subscriber_only = False
+                extracted_html, rq_meta = parse_react_query_state(soup)
 
-            ld_meta = extract_json_ld_metadata(soup)
-            extracted_html, rq_meta = parse_react_query_state(soup)
+                react_id = rq_meta.get("id", "")
+                title = rq_meta.get("title") or ld_meta.get("title") or title
+                if not title:
+                    h1 = soup.find("h1")
+                    if h1:
+                        title = normalize_text(h1.get_text())
 
-            react_id = rq_meta.get("id", "")
-            title = rq_meta.get("title") or ld_meta.get("title") or title
-            if not title:
-                h1 = soup.find("h1")
-                if h1:
-                    title = normalize_text(h1.get_text())
+                author = ld_meta.get("author") or author
+                if not author:
+                    meta_author = soup.find("meta", attrs={"name": "author"})
+                    if meta_author and meta_author.get("content"):
+                        author = normalize_text(meta_author["content"])
 
-            author = ld_meta.get("author") or author
-            if not author:
-                meta_author = soup.find("meta", attrs={"name": "author"})
-                if meta_author and meta_author.get("content"):
-                    author = normalize_text(meta_author["content"])
+                published = ld_meta.get("published") or published
+                if not published:
+                    meta_pub = soup.find("meta", attrs={"property": "article:published_time"})
+                    if meta_pub and meta_pub.get("content"):
+                        published = format_datetime_str(meta_pub["content"])
 
-            published = ld_meta.get("published") or published
-            if not published:
-                meta_pub = soup.find("meta", attrs={"property": "article:published_time"})
-                if meta_pub and meta_pub.get("content"):
-                    published = format_datetime_str(meta_pub["content"])
+                summary = rq_meta.get("summary") or ld_meta.get("summary") or summary
+                if not summary:
+                    meta_desc = soup.find("meta", attrs={"name": "description"}) or soup.find(
+                        "meta", attrs={"property": "og:description"}
+                    )
+                    if meta_desc and meta_desc.get("content"):
+                        summary = normalize_text(meta_desc["content"])
 
-            summary = rq_meta.get("summary") or ld_meta.get("summary") or summary
-            if not summary:
-                meta_desc = soup.find("meta", attrs={"name": "description"}) or soup.find(
-                    "meta", attrs={"property": "og:description"}
-                )
-                if meta_desc and meta_desc.get("content"):
-                    summary = normalize_text(meta_desc["content"])
+                image = ld_meta.get("image") or image
+                if not image:
+                    meta_img = soup.find("meta", attrs={"property": "og:image"}) or soup.find(
+                        "meta", attrs={"name": "twitter:image"}
+                    )
+                    if meta_img and meta_img.get("content"):
+                        cand = meta_img["content"].strip()
+                        if cand.startswith("http"):
+                            image = cand
 
-            if extracted_html:
-                content_soup = BeautifulSoup(extracted_html, "html.parser")
-                paragraphs = extract_paragraphs(content_soup)
+                if extracted_html:
+                    content_soup = BeautifulSoup(extracted_html, "html.parser")
+                    paragraphs = extract_paragraphs(content_soup)
+                else:
+                    fallback_node = (
+                        soup.find("article")
+                        or soup.find("div", attrs={"class": "post-content"})
+                        or soup.find("div", attrs={"id": "post-body"})
+                    )
+                    if fallback_node:
+                        paragraphs = extract_paragraphs(fallback_node)
             else:
-                fallback_node = (
-                    soup.find("article")
-                    or soup.find("div", attrs={"class": "post-content"})
-                    or soup.find("div", attrs={"id": "post-body"})
-                )
-                if fallback_node:
-                    paragraphs = extract_paragraphs(fallback_node)
-        else:
-            print(f"  HTTP {r.status_code} for {url}", flush=True)
-    except Exception as e:
-        print(f"  Error downloading {url}: {e}", flush=True)
+                print(f"  HTTP {r.status_code} for {url}", flush=True)
+        except Exception as e:
+            print(f"  Error downloading {url}: {e}", flush=True)
 
     if (is_subscriber_only or len(paragraphs) <= 4) and archive_client and archive_client.ready:
-        archive_paragraphs = archive_client.fetch_article_paragraphs(title, url)
-        if archive_paragraphs and len(archive_paragraphs) > len(paragraphs):
+        archive_paragraphs = archive_client.fetch_article_paragraphs(
+            title,
+            url,
+            archive_selector=archive_selector,
+            archive_text_match=archive_text_match,
+        )
+        if archive_paragraphs and (len(archive_paragraphs) > len(paragraphs) or len(archive_paragraphs) > 4):
             paragraphs = archive_paragraphs
             archive_enriched = True
             print(f"    -> Archive OK ({len(paragraphs)} paragraphes)", flush=True)
@@ -714,11 +825,12 @@ def fetch_article_details(rss_item: dict, archive_client: ArchiveClient | None =
         paragraphs = [summary]
 
     return {
-        "id": make_article_id(url, rss_item.get("guid", ""), react_id),
+        "id": make_article_id(url, rss_item.get("guid", ""), react_id, title=title),
         "title": title,
         "author": author,
         "published": published,
         "summary": summary,
+        "image": image,
         "paragraphs": paragraphs,
     }
 
@@ -742,24 +854,39 @@ def load_article_cache(cache_path: str | None) -> dict[str, dict]:
         return {}
 
 
-def build_json_payload(max_articles: int = MAX_ARTICLES_PER_FEED, cache_path: str | None = None) -> dict:
+def build_json_payload(
+    max_articles: int = MAX_ARTICLES_PER_FEED,
+    cache_path: str | None = None,
+    source: str = "lesechos",
+) -> dict:
+    source_cfg = SOURCES[source]
+    feeds = source_cfg["feeds"]
+    archive_selector = source_cfg["archive_selector"]
+    archive_text_match = source_cfg.get("archive_text_match")
+    skip_direct_fetch = source_cfg.get("skip_direct_fetch", False)
     sections = []
     cache = load_article_cache(cache_path)
     revodoc_user = os.environ.get("REVODOC_USER", "")
     revodoc_pass = os.environ.get("REVODOC_PASS", "")
 
     with ArchiveClient(revodoc_user, revodoc_pass) as archive_client:
-        for feed_title, feed_url in FEEDS:
+        for feed_title, feed_url in feeds:
             rss_items = parse_rss_feed(feed_title, feed_url)[:max_articles]
             articles = []
             for idx, item in enumerate(rss_items):
-                art_id = make_article_id(item["url"], item.get("guid", ""))
+                art_id = make_article_id(item["url"], item.get("guid", ""), title=item.get("title", ""))
                 if art_id in cache:
                     print(f"  [Cache] {art_id} réutilisé", flush=True)
                     articles.append(cache[art_id])
                     continue
 
-                article = fetch_article_details(item, archive_client=archive_client)
+                article = fetch_article_details(
+                    item,
+                    archive_client=archive_client,
+                    archive_selector=archive_selector,
+                    archive_text_match=archive_text_match,
+                    skip_direct_fetch=skip_direct_fetch,
+                )
                 if article is not None:
                     articles.append(article)
                 if idx < len(rss_items) - 1:
@@ -797,9 +924,19 @@ def main():
         default="",
         help="Chemin vers un feed_cache.json précédent pour réutiliser les articles déjà récupérés",
     )
+    parser.add_argument(
+        "--source",
+        choices=list(SOURCES.keys()),
+        default="lesechos",
+        help="Source à synchroniser (défaut: lesechos)",
+    )
     args = parser.parse_args()
 
-    payload = build_json_payload(max_articles=args.max_articles, cache_path=args.cache or None)
+    payload = build_json_payload(
+        max_articles=args.max_articles,
+        cache_path=args.cache or None,
+        source=args.source,
+    )
     output_dir = os.path.dirname(os.path.abspath(args.output))
     if output_dir:
         os.makedirs(output_dir, exist_ok=True)

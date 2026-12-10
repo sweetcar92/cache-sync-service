@@ -7,13 +7,17 @@ on:
     types: [trigger-feed-sync]
   workflow_dispatch:
     inputs:
+      source:
+        description: "Source to sync (all, lesechos, lexpress, lepoint)"
+        required: false
+        default: "all"
       max_items:
         description: "Max items per section (use 1 for quick test)"
         required: false
         default: "30"
 
 concurrency:
-  group: feed-cache-sync
+  group: feed-cache-sync-${{ github.event.inputs.source || 'all' }}
   cancel-in-progress: true
 
 permissions:
@@ -22,7 +26,7 @@ permissions:
 jobs:
   sync-cache:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
@@ -46,14 +50,32 @@ jobs:
           REVODOC_PASS: ${{ secrets.REVODOC_PASS }}
         run: |
           git fetch origin data --depth=1 >/dev/null 2>&1 || true
-          git show origin/data:feed_cache.json > /tmp/feed_cache_prev.json 2>/dev/null || true
+          SRC="${{ github.event.inputs.source || 'all' }}"
           MAX_ITEMS="${{ github.event.inputs.max_items || '30' }}"
-          python sync_feed_03.py -o feed_cache.json --max-articles "$MAX_ITEMS" --cache /tmp/feed_cache_prev.json
-          ls -lh feed_cache.json
+
+          if [ "$SRC" = "all" ] || [ "$SRC" = "lesechos" ]; then
+            git show origin/data:feed_cache.json > /tmp/feed_cache_prev.json 2>/dev/null || true
+            python sync_feed_03.py --source lesechos -o feed_cache.json --max-articles "$MAX_ITEMS" --cache /tmp/feed_cache_prev.json
+            ls -lh feed_cache.json
+          fi
+
+          if [ "$SRC" = "all" ] || [ "$SRC" = "lexpress" ]; then
+            git show origin/data:feed_cache_02.json > /tmp/feed_cache_02_prev.json 2>/dev/null || true
+            python sync_feed_03.py --source lexpress -o feed_cache_02.json --max-articles "$MAX_ITEMS" --cache /tmp/feed_cache_02_prev.json
+            ls -lh feed_cache_02.json
+          fi
+
+          if [ "$SRC" = "all" ] || [ "$SRC" = "lepoint" ]; then
+            git show origin/data:feed_cache_03.json > /tmp/feed_cache_03_prev.json 2>/dev/null || true
+            python sync_feed_03.py --source lepoint -o feed_cache_03.json --max-articles "$MAX_ITEMS" --cache /tmp/feed_cache_03_prev.json
+            ls -lh feed_cache_03.json
+          fi
 
       - name: Publish Cache to Data Branch
         run: |
-          mv feed_cache.json /tmp/feed_cache.json
+          [ -f feed_cache.json ] && mv feed_cache.json /tmp/feed_cache.json
+          [ -f feed_cache_02.json ] && mv feed_cache_02.json /tmp/feed_cache_02.json
+          [ -f feed_cache_03.json ] && mv feed_cache_03.json /tmp/feed_cache_03.json
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
@@ -63,8 +85,9 @@ jobs:
             git checkout --orphan data
             git rm -rf . >/dev/null 2>&1 || true
           fi
-          cp /tmp/feed_cache.json feed_cache.json
-          git add feed_cache.json
+          [ -f /tmp/feed_cache.json ] && cp /tmp/feed_cache.json feed_cache.json && git add feed_cache.json
+          [ -f /tmp/feed_cache_02.json ] && cp /tmp/feed_cache_02.json feed_cache_02.json && git add feed_cache_02.json
+          [ -f /tmp/feed_cache_03.json ] && cp /tmp/feed_cache_03.json feed_cache_03.json && git add feed_cache_03.json
           if ! git diff --cached --quiet; then
             git commit -m "Update cache"
             git push origin data
@@ -73,6 +96,10 @@ jobs:
       - name: Upload Cache Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: feed-cache-json
-          path: feed_cache.json
+          name: feed-cache-json-${{ github.event.inputs.source || 'all' }}
+          path: |
+            feed_cache.json
+            feed_cache_02.json
+            feed_cache_03.json
+          if-no-files-found: ignore
           retention-days: 7
